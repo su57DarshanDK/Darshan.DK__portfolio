@@ -358,7 +358,6 @@ export default function App() {
       desc: 'An IoT-based real-time monitoring solution designed to track DC motor performance and identify abnormal operating conditions using multiple sensors, vibration tracking, and a live web dashboard.',
       tech: ['ESP32-S3', 'Python', 'FastAPI', 'React.js', 'ADXL345', 'INA219'],
       mockups: [
-        '/projects/SmartDCMotor/IMG_0203.jpg',
         '/projects/SmartDCMotor/IMG_0213.JPG.jpeg',
         '/projects/SmartDCMotor/IMG_0221.jpg'
       ],
