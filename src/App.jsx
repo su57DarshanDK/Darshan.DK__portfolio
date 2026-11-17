@@ -11,6 +11,8 @@ import {
   X,
   GraduationCap,
   Award,
+  Users,
+  Camera,
   Terminal,
   Code2,
   Cpu,
@@ -76,9 +78,9 @@ function ProjectSlider({ mockups = [] }) {
           type="button"
           onClick={handleScrollLeft}
           aria-label="Previous image"
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/50 backdrop-blur-md p-2 rounded-full border border-white/10 hover:bg-white/10 transition-colors text-white shadow-lg focus:outline-none"
+          className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 backdrop-blur-md p-2 rounded-full border border-white/10 hover:bg-white/20 transition-all text-white shadow-lg focus:outline-none active:scale-95"
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft size={18} />
         </button>
       )}
 
@@ -88,20 +90,20 @@ function ProjectSlider({ mockups = [] }) {
           type="button"
           onClick={handleScrollRight}
           aria-label="Next image"
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-black/50 backdrop-blur-md p-2 rounded-full border border-white/10 hover:bg-white/10 transition-colors text-white shadow-lg focus:outline-none"
+          className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 backdrop-blur-md p-2 rounded-full border border-white/10 hover:bg-white/20 transition-all text-white shadow-lg focus:outline-none active:scale-95"
         >
-          <ChevronRight size={20} />
+          <ChevronRight size={18} />
         </button>
       )}
 
-      {/* Scrollable Container with Drag Support */}
+      {/* Scrollable Container with Drag & Touch Support */}
       <div
         ref={containerRef}
         onMouseDown={handleMouseDown}
         onMouseLeave={handleMouseLeave}
         onMouseUp={handleMouseUp}
         onMouseMove={handleMouseMove}
-        className="flex overflow-x-auto snap-x snap-mandatory gap-4 scroll-smooth w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] cursor-grab active:cursor-grabbing select-none"
+        className="flex overflow-x-auto touch-pan-x snap-x snap-mandatory gap-3 md:gap-4 scroll-smooth w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] cursor-grab active:cursor-grabbing select-none"
       >
         {mockups.map((mockup, index) => (
           <img
@@ -241,7 +243,7 @@ function CinematicIntro({ onComplete }) {
         {/* Phase 5 Reveal: Massive Heading slides up from masked container */}
         <div className="overflow-hidden py-4">
           <h1
-            className={`text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tighter text-white text-center transition-all duration-1000 cubic-bezier(0.16,1,0.3,1) ${
+            className={`text-3xl sm:text-6xl md:text-8xl font-black uppercase tracking-tighter text-white text-center transition-all duration-1000 cubic-bezier(0.16,1,0.3,1) ${
               phase >= 5
                 ? 'translate-y-0 opacity-100'
                 : 'translate-y-full opacity-0'
@@ -424,11 +426,11 @@ export default function App() {
             : 'bg-gradient-to-b from-[#050505] via-[#050505]/70 to-transparent py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-5 md:px-12 flex items-center justify-between">
           {/* Left: Tracked-out uppercase name */}
           <a
             href="#home"
-            className="flex items-center gap-3 group text-xs font-mono font-bold uppercase tracking-[0.35em] text-zinc-300 hover:text-white transition-colors"
+            className="flex items-center gap-2 md:gap-3 group text-xs font-mono font-bold uppercase tracking-[0.3em] md:tracking-[0.35em] text-zinc-300 hover:text-white transition-colors"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 group-hover:shadow-[0_0_10px_#34d399] transition-all" />
             DARSHAN DK
@@ -436,7 +438,7 @@ export default function App() {
 
           {/* Right: Desktop Links */}
           <nav className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-zinc-400">
-            {['Home', 'About', 'Focus Areas', 'Projects', 'Achievements', 'Contact'].map((item) => {
+            {['Home', 'About', 'Focus Areas', 'Projects', 'Achievements', 'Leadership', 'Contact'].map((item) => {
               const anchor = item.toLowerCase().replace(/\s+/g, '-')
               return (
                 <a
@@ -463,7 +465,7 @@ export default function App() {
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#050505]/95 backdrop-blur-xl border-b border-zinc-800 px-6 py-6 space-y-4">
-            {['Home', 'About', 'Focus Areas', 'Projects', 'Achievements', 'Contact'].map((item) => {
+            {['Home', 'About', 'Focus Areas', 'Projects', 'Achievements', 'Leadership', 'Contact'].map((item) => {
               const anchor = item.toLowerCase().replace(/\s+/g, '-')
               return (
                 <a
@@ -483,44 +485,44 @@ export default function App() {
       {/* 3. HERO SECTION */}
       <section
         id="home"
-        className="relative min-h-screen flex flex-col justify-between items-center pt-28 pb-8 px-6 overflow-hidden border-b border-zinc-900"
+        className="relative min-h-screen flex flex-col justify-between items-center pt-24 md:pt-28 pb-6 md:pb-8 px-4 md:px-6 overflow-hidden border-b border-zinc-900"
       >
         {/* Ambient background light gradients */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-zinc-800/20 blur-[130px] rounded-full pointer-events-none" />
-        <div className="absolute top-10 left-10 w-72 h-72 bg-blue-900/10 blur-[100px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[600px] h-[250px] md:h-[350px] bg-zinc-800/20 blur-[100px] md:blur-[130px] rounded-full pointer-events-none" />
+        <div className="absolute top-10 left-10 w-48 md:w-72 h-48 md:h-72 bg-blue-900/10 blur-[80px] md:blur-[100px] rounded-full pointer-events-none" />
 
         {/* Top Header Tagline */}
-        <div className="z-10 flex flex-col items-center text-center space-y-2 mt-4">
-          <p className="text-[10px] md:text-xs font-mono uppercase tracking-[0.4em] text-zinc-400">
+        <div className="z-10 flex flex-col items-center text-center space-y-1.5 md:space-y-2 mt-2 md:mt-4">
+          <p className="text-[9px] md:text-xs font-mono uppercase tracking-[0.3em] md:tracking-[0.4em] text-zinc-400">
             Selected Works &bull; 2024 &mdash; 2026
           </p>
-          <div className="flex items-center gap-2 text-zinc-500 text-xs font-mono">
+          <div className="flex items-center gap-2 text-zinc-500 text-[10px] md:text-xs font-mono text-center">
             <span>AVAILABLE FOR SELECTIVE ROLES & COLLABORATIONS</span>
           </div>
         </div>
 
         {/* Massive Center Text: PORTFOLIO */}
-        <div className="z-10 w-full flex items-center justify-center my-auto select-none pointer-events-none">
-          <h1 className="text-[14vw] font-black tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-700 text-center uppercase">
+        <div className="z-10 w-full flex items-center justify-center my-auto select-none pointer-events-none px-2">
+          <h1 className="text-[15vw] md:text-[12vw] font-black tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-700 text-center uppercase">
             PORTFOLIO
           </h1>
         </div>
 
-        {/* Bottom Central Profile Image Placeholder & Floating Pill */}
+        {/* Bottom Central Profile Image & Floating Pill */}
         <div className="relative z-20 flex flex-col items-center w-full max-w-md mt-auto">
           {/* Floating Glassmorphic Pill */}
-          <div className="absolute -top-5 z-30 px-5 py-2 rounded-full bg-zinc-900/80 backdrop-blur-xl border border-zinc-700/60 shadow-[0_10px_30px_rgba(0,0,0,0.8)] flex items-center gap-2.5">
+          <div className="absolute -top-4 md:-top-5 z-30 px-3.5 py-1.5 md:px-5 md:py-2 rounded-full bg-zinc-900/80 backdrop-blur-xl border border-zinc-700/60 shadow-[0_10px_30px_rgba(0,0,0,0.8)] flex items-center gap-2 md:gap-2.5">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-200 font-medium">
+            <span className="text-[10px] md:text-xs font-mono uppercase tracking-widest text-zinc-200 font-medium">
               Computer Science Student
             </span>
           </div>
 
           {/* Profile Image Container (rounded-t-full) */}
-          <div className="w-64 sm:w-80 md:w-96 h-[360px] sm:h-[440px] md:h-[500px] rounded-t-full border-t border-x border-zinc-700/80 bg-gradient-to-b from-zinc-900/90 via-zinc-950 to-[#050505] relative overflow-hidden flex flex-col items-center justify-end shadow-[0_-25px_60px_rgba(0,0,0,0.95)]">
+          <div className="w-48 h-64 sm:w-64 sm:h-80 md:w-96 md:h-[30rem] rounded-t-full border-t border-x border-zinc-700/80 bg-gradient-to-b from-zinc-900/90 via-zinc-950 to-[#050505] relative overflow-hidden flex flex-col items-center justify-end shadow-[0_-25px_60px_rgba(0,0,0,0.95)]">
             <img
               src="/profile.png"
               alt="Darshan DK"
@@ -528,39 +530,39 @@ export default function App() {
             />
 
             {/* Gradient mask at the bottom to blend seamlessly into the dark background */}
-            <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#050505] to-transparent pointer-events-none" />
+            <div className="absolute bottom-0 inset-x-0 h-16 md:h-24 bg-gradient-to-t from-[#050505] to-transparent pointer-events-none" />
           </div>
         </div>
 
         {/* Scroll Indicator */}
-        <div className="z-10 mt-6 flex flex-col items-center gap-2">
-          <span className="text-[10px] font-mono uppercase tracking-[0.35em] text-zinc-400">
+        <div className="z-10 mt-4 md:mt-6 flex flex-col items-center gap-2">
+          <span className="text-[9px] md:text-[10px] font-mono uppercase tracking-[0.3em] md:tracking-[0.35em] text-zinc-400">
             Scroll to explore
           </span>
-          <div className="w-[1px] h-8 bg-gradient-to-b from-zinc-500 to-transparent animate-pulse" />
+          <div className="w-[1px] h-6 md:h-8 bg-gradient-to-b from-zinc-500 to-transparent animate-pulse" />
         </div>
       </section>
 
       {/* 4. INTRO / ABOUT SECTION */}
-      <section id="about" className="py-32 px-6 md:px-12 lg:px-24 border-b border-zinc-900">
+      <section id="about" className="py-16 md:py-32 px-5 md:px-20 border-b border-zinc-900">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             {/* Left Side: Massive INTRO Header */}
             <div className="lg:col-span-5 lg:sticky lg:top-32">
-              <h2 className="text-7xl sm:text-8xl md:text-9xl font-black uppercase tracking-tight text-white leading-none">
+              <h2 className="text-5xl sm:text-7xl md:text-9xl font-black uppercase tracking-tight text-white leading-none">
                 INTRO
               </h2>
-              <div className="w-16 h-[2px] bg-white mt-8" />
-              <p className="mt-8 text-xs font-mono uppercase tracking-widest text-zinc-400 leading-relaxed max-w-xs">
+              <div className="w-12 md:w-16 h-[2px] bg-white mt-6 md:mt-8" />
+              <p className="mt-6 md:mt-8 text-xs font-mono uppercase tracking-widest text-zinc-400 leading-relaxed max-w-xs">
                 Obsessed with computational performance, clean code aesthetics, and distributed architectures.
               </p>
             </div>
 
             {/* Right Side: Bio, Tech Pills, Education Card */}
-            <div className="lg:col-span-7 space-y-12">
+            <div className="lg:col-span-7 space-y-8 md:space-y-12">
               {/* Short Bio Text */}
-              <div className="space-y-6">
-                <p className="text-2xl sm:text-3xl md:text-4xl font-light text-zinc-200 leading-snug tracking-tight">
+              <div className="space-y-4 md:space-y-6">
+                <p className="text-xl sm:text-2xl md:text-4xl font-light text-zinc-200 leading-snug tracking-tight">
                   I am <span className="font-semibold text-white">Darshan DK</span>, a Computer Science student and software engineer passionate about engineering resilient, scalable systems and visceral interactive experiences.
                 </p>
                 <p className="text-sm md:text-base text-zinc-400 leading-relaxed">
@@ -569,15 +571,15 @@ export default function App() {
               </div>
 
               {/* Tech Stack Pills ("The Stack") */}
-              <div className="space-y-4 pt-4">
+              <div className="space-y-4 pt-2 md:pt-4">
                 <p className="text-xs font-mono uppercase tracking-[0.3em] text-zinc-400">
                   The Stack &bull; Core Technologies & Frameworks
                 </p>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2 md:gap-2.5">
                   {techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-zinc-800 bg-zinc-950/80 px-4 py-2 text-xs font-mono text-zinc-300 hover:border-zinc-500 hover:text-white hover:bg-zinc-900 transition-all cursor-default"
+                      className="rounded-full border border-zinc-800 bg-zinc-950/80 px-3.5 py-1.5 md:px-4 md:py-2 text-xs font-mono text-zinc-300 hover:border-zinc-500 hover:text-white hover:bg-zinc-900 transition-all cursor-default"
                     >
                       {tech}
                     </span>
@@ -586,7 +588,7 @@ export default function App() {
               </div>
 
               {/* Marks & Education Card */}
-              <div className="p-8 rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-950 via-zinc-900/40 to-zinc-950 backdrop-blur-sm relative overflow-hidden group">
+              <div className="p-6 md:p-8 rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-950 via-zinc-900/40 to-zinc-950 backdrop-blur-sm relative overflow-hidden group">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-zinc-700/10 blur-[60px] rounded-full pointer-events-none" />
 
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400 mb-6">
@@ -664,11 +666,11 @@ export default function App() {
       </section>
 
       {/* 5. FOCUS AREAS (ACCORDION) */}
-      <section id="focus" className="py-32 px-6 md:px-12 lg:px-24 border-b border-zinc-900">
+      <section id="focus" className="py-16 md:py-32 px-5 md:px-20 border-b border-zinc-900">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="mb-20">
-            <h2 className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-white">
+          <div className="mb-12 md:mb-20">
+            <h2 className="text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tight text-white">
               FOCUS AREAS
             </h2>
           </div>
@@ -682,18 +684,18 @@ export default function App() {
                   {/* Accordion Trigger Header */}
                   <button
                     onClick={() => setActiveAccordion(isOpen ? -1 : index)}
-                    className="w-full py-8 md:py-10 flex items-center justify-between text-left focus:outline-none"
+                    className="w-full py-6 md:py-10 flex items-center justify-between text-left focus:outline-none"
                     aria-expanded={isOpen}
                   >
-                    <div className="flex items-baseline gap-6 md:gap-12">
+                    <div className="flex items-baseline gap-4 md:gap-12">
                       <span className="text-xs font-mono text-zinc-400 group-hover:text-white transition-colors">
                         {area.id}
                       </span>
                       <div>
-                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-white group-hover:text-zinc-300 transition-colors">
+                        <h3 className="text-xl sm:text-2xl md:text-4xl font-bold uppercase tracking-tight text-white group-hover:text-zinc-300 transition-colors">
                           {area.title}
                         </h3>
-                        <p className="text-xs font-mono uppercase tracking-widest text-zinc-400 mt-1">
+                        <p className="text-[11px] md:text-xs font-mono uppercase tracking-widest text-zinc-400 mt-1">
                           {area.subtitle}
                         </p>
                       </div>
@@ -701,7 +703,7 @@ export default function App() {
 
                     {/* Arrow icon rotating 180 degrees */}
                     <div
-                      className={`p-3 rounded-full border border-zinc-800 group-hover:border-white transition-transform duration-500 ${
+                      className={`p-2.5 md:p-3 rounded-full border border-zinc-800 group-hover:border-white transition-transform duration-500 shrink-0 ml-4 ${
                         isOpen ? 'rotate-180 bg-white text-black' : 'rotate-0 text-white'
                       }`}
                     >
@@ -712,10 +714,10 @@ export default function App() {
                   {/* Accordion Content Panel */}
                   <div
                     className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                      isOpen ? 'max-h-96 opacity-100 pb-10' : 'max-h-0 opacity-0'
+                      isOpen ? 'max-h-96 opacity-100 pb-8 md:pb-10' : 'max-h-0 opacity-0'
                     }`}
                   >
-                    <div className="pl-12 md:pl-20 max-w-4xl space-y-6">
+                    <div className="pl-6 md:pl-20 max-w-4xl space-y-4 md:space-y-6">
                       <p className="text-sm md:text-base text-zinc-400 leading-relaxed">
                         {area.desc || area.description}
                       </p>
@@ -725,7 +727,7 @@ export default function App() {
                           {area.skills.map((skill) => (
                             <span
                               key={skill}
-                              className="px-3 py-1 rounded-md text-[11px] font-mono uppercase tracking-wider bg-zinc-900 border border-zinc-800 text-zinc-300"
+                              className="px-2.5 py-1 rounded-md text-[10px] md:text-[11px] font-mono uppercase tracking-wider bg-zinc-900 border border-zinc-800 text-zinc-300"
                             >
                               {skill}
                             </span>
@@ -742,17 +744,17 @@ export default function App() {
       </section>
 
       {/* 6. SELECTED WORK (PROJECTS GRID) */}
-      <section id="projects" className="py-32 px-6 md:px-12 lg:px-24 border-b border-zinc-900">
+      <section id="projects" className="py-16 md:py-32 px-5 md:px-20 border-b border-zinc-900">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="mb-24">
-            <h2 className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-white">
+          <div className="mb-14 md:mb-24">
+            <h2 className="text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tight text-white">
               SELECTED WORK
             </h2>
           </div>
 
           {/* Alternating Project Layout */}
-          <div className="space-y-32">
+          <div className="space-y-20 md:space-y-32">
             {projects.map((project, idx) => {
               const isEven = idx % 2 === 0
               return (
@@ -760,7 +762,7 @@ export default function App() {
                   key={project.id}
                   className={`flex flex-col ${
                     isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'
-                  } gap-12 lg:gap-16 items-center`}
+                  } gap-8 lg:gap-16 items-center`}
                 >
                   {/* Project Slider Container */}
                   <div className="w-full lg:w-7/12">
@@ -768,22 +770,22 @@ export default function App() {
                   </div>
 
                   {/* Project Details */}
-                  <div className="w-full lg:w-5/12 space-y-6">
+                  <div className="w-full lg:w-5/12 space-y-4 md:space-y-6">
                     <div className="flex items-center gap-3">
                       <span className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-500">
                         PROJECT
                       </span>
-                      <span className="text-3xl font-black font-mono text-zinc-600">
+                      <span className="text-2xl md:text-3xl font-black font-mono text-zinc-600">
                         {project.id}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white leading-tight">
+                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-white leading-tight">
                         {project.title}
                       </h3>
                       {project.subtitle && (
-                        <p className="text-xs font-mono uppercase tracking-widest text-zinc-400 mt-1">
+                        <p className="text-[11px] md:text-xs font-mono uppercase tracking-widest text-zinc-400 mt-1">
                           {project.subtitle}
                         </p>
                       )}
@@ -813,20 +815,20 @@ export default function App() {
       </section>
 
       {/* WINNING MOMENTS & ACHIEVEMENTS */}
-      <section id="achievements" className="py-32 px-6 md:px-12 lg:px-24 border-b border-zinc-900">
+      <section id="achievements" className="py-16 md:py-32 px-5 md:px-20 border-b border-zinc-900">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="mb-20">
-            <h2 className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-white">
+          <div className="mb-12 md:mb-20">
+            <h2 className="text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tight text-white">
               WINNING MOMENTS
             </h2>
-            <p className="mt-4 text-xs font-mono uppercase tracking-[0.3em] text-zinc-400">
+            <p className="mt-3 md:mt-4 text-[10px] md:text-xs font-mono uppercase tracking-[0.25em] md:tracking-[0.3em] text-zinc-400">
               Hackathons &bull; Technical Competitions &bull; 1st Place Victories
             </p>
           </div>
 
           {/* 2-Column Grid for Desktop */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
             {/* Card 1: Smart Horizon 2026 */}
             <div className="flex flex-col rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-950 via-zinc-900/40 to-zinc-950 overflow-hidden group hover:border-zinc-600 transition-all duration-500 shadow-2xl">
               <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
@@ -844,12 +846,12 @@ export default function App() {
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-60 pointer-events-none" />
               </div>
 
-              <div className="p-8 flex flex-col justify-between flex-1 space-y-4">
-                <div className="space-y-3">
-                  <div className="inline-block text-xs font-mono uppercase tracking-widest text-emerald-400/90 font-medium">
+              <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-3 md:space-y-4">
+                <div className="space-y-2 md:space-y-3">
+                  <div className="inline-block text-[11px] md:text-xs font-mono uppercase tracking-widest text-emerald-400/90 font-medium">
                     Agriculture Theme (International Hackathon)
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight">
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white leading-tight">
                     1ST PLACE - SMART HORIZON 2026
                   </h3>
                   <p className="text-sm text-zinc-400 leading-relaxed pt-1">
@@ -876,12 +878,12 @@ export default function App() {
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-60 pointer-events-none" />
               </div>
 
-              <div className="p-8 flex flex-col justify-between flex-1 space-y-4">
-                <div className="space-y-3">
-                  <div className="inline-block text-xs font-mono uppercase tracking-widest text-amber-400/90 font-medium">
+              <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-3 md:space-y-4">
+                <div className="space-y-2 md:space-y-3">
+                  <div className="inline-block text-[11px] md:text-xs font-mono uppercase tracking-widest text-amber-400/90 font-medium">
                     New Horizon College of Engineering
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight">
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white leading-tight">
                     1ST PLACE - TECHNICAL BOOTCAMP
                   </h3>
                   <p className="text-sm text-zinc-400 leading-relaxed pt-1">
@@ -894,18 +896,101 @@ export default function App() {
         </div>
       </section>
 
-      {/* 7. FOOTER / CONTACT */}
-      <footer id="contact" className="py-32 px-6 md:px-12 lg:px-24 relative overflow-hidden bg-[#050505]">
-        {/* Ambient background glow */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-zinc-800/20 blur-[160px] rounded-full pointer-events-none" />
+      {/* LEADERSHIP & CAMPUS INVOLVEMENT */}
+      <section id="leadership" className="py-16 md:py-32 px-5 md:px-20 border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto space-y-12 md:space-y-16">
+          {/* Cinematic Section Header */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-end">
+            <div className="lg:col-span-7">
+              <h2 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter uppercase text-white leading-none">
+                CAMPUS <span className="font-light italic lowercase">leadership</span>
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-zinc-400 text-sm md:text-base leading-relaxed">
+                Active involvement in student clubs, technical organizations, and campus-wide event leadership, driving community engagement and creative media initiatives.
+              </p>
+            </div>
+          </div>
 
-        <div className="max-w-7xl mx-auto space-y-20 relative z-10">
+          {/* Leadership Roles Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            {/* Card 1 (Board Member: Evolve AI Club) */}
+            <div className="bg-zinc-900/30 border border-zinc-800 p-6 md:p-8 rounded-2xl hover:bg-zinc-900/50 transition-colors flex flex-col justify-between group">
+              <div className="flex items-start justify-between">
+                <div className="p-2.5 md:p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-500 group-hover:text-zinc-300 transition-colors">
+                  <Users size={22} />
+                </div>
+                <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
+                  Board Member
+                </span>
+              </div>
+              <div className="mt-6 md:mt-8 space-y-2">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-bold uppercase tracking-tight text-white">
+                  BOARD MEMBER – EVOLVE AI CLUB
+                </h3>
+                <p className="text-xs md:text-sm font-mono text-zinc-400">
+                  (2026-2027) &bull; New Horizon College of Engineering
+                </p>
+              </div>
+            </div>
+
+            {/* Card 2 (Board Member: Leo Club) */}
+            <div className="bg-zinc-900/30 border border-zinc-800 p-6 md:p-8 rounded-2xl hover:bg-zinc-900/50 transition-colors flex flex-col justify-between group">
+              <div className="flex items-start justify-between">
+                <div className="p-2.5 md:p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-500 group-hover:text-zinc-300 transition-colors">
+                  <Award size={22} />
+                </div>
+                <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-widest text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">
+                  Board Member
+                </span>
+              </div>
+              <div className="mt-6 md:mt-8 space-y-2">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-bold uppercase tracking-tight text-white">
+                  BOARD MEMBER – LEO CLUB
+                </h3>
+                <p className="text-xs md:text-sm font-mono text-zinc-400">
+                  (2025-2026) &bull; New Horizon College of Engineering
+                </p>
+              </div>
+            </div>
+
+            {/* Card 3 (Full Width: Media, Creative & Event Management) */}
+            <div className="md:col-span-2 bg-zinc-900/30 border border-zinc-800 p-6 md:p-8 rounded-2xl hover:bg-zinc-900/50 transition-colors group space-y-4 md:space-y-6">
+              <div className="flex items-center gap-3 md:gap-4">
+                <div className="p-2.5 md:p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-500 group-hover:text-zinc-300 transition-colors shrink-0">
+                  <Camera size={22} />
+                </div>
+                <div>
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold uppercase tracking-tight text-white">
+                    MEDIA, CREATIVE & EVENT MANAGEMENT
+                  </h3>
+                  <p className="text-[11px] md:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-0.5">
+                    Creative Direction &bull; Digital Documentation &bull; Student Outreach
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-sm md:text-base text-zinc-400 leading-relaxed max-w-4xl">
+                Contributed to student activities and college events through event coordination, photography, videography, creative design, reel editing, social media management, promotional campaigns, and digital documentation. Collaborated with teams to plan media coverage, capture event highlights, and enhance student engagement.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FOOTER / CONTACT */}
+      <footer id="contact" className="py-16 md:py-32 px-5 md:px-20 relative overflow-hidden bg-[#050505]">
+        {/* Ambient background glow */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[350px] md:w-[800px] h-[200px] md:h-[300px] bg-zinc-800/20 blur-[100px] md:blur-[160px] rounded-full pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto space-y-12 md:space-y-20 relative z-10">
           {/* Header */}
-          <div className="space-y-4">
-            <h2 className="text-6xl sm:text-8xl md:text-9xl font-black uppercase tracking-tight text-white leading-none">
+          <div className="space-y-3 md:space-y-4">
+            <h2 className="text-5xl sm:text-7xl md:text-9xl font-black uppercase tracking-tight text-white leading-none">
               GET IN TOUCH
             </h2>
-            <p className="text-base md:text-xl text-zinc-400 font-light max-w-xl pt-4">
+            <p className="text-sm sm:text-base md:text-xl text-zinc-400 font-light max-w-xl pt-2 md:pt-4">
               Have an intriguing problem to solve, a high-stakes engineering initiative, or want to discuss computer science architectures?
             </p>
           </div>
@@ -914,7 +999,7 @@ export default function App() {
           <div>
             <a
               href="mailto:darshandk200620@gmail.com"
-              className="inline-flex items-center gap-4 px-10 py-5 rounded-full bg-white text-black font-black text-sm uppercase tracking-widest hover:bg-zinc-200 transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.25)] hover:shadow-[0_0_70px_rgba(255,255,255,0.45)] hover:scale-105 active:scale-95 group"
+              className="inline-flex items-center gap-3 md:gap-4 px-8 py-4 md:px-10 md:py-5 rounded-full bg-white text-black font-black text-xs md:text-sm uppercase tracking-widest hover:bg-zinc-200 transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.25)] hover:shadow-[0_0_70px_rgba(255,255,255,0.45)] hover:scale-105 active:scale-95 group"
             >
               <span>Message Me</span>
               <ArrowUpRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -922,7 +1007,7 @@ export default function App() {
           </div>
 
           {/* Social and Communication Channels */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-10 border-t border-zinc-900">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-8 md:pt-10 border-t border-zinc-900">
             {[
               {
                 name: 'Email',
@@ -953,17 +1038,17 @@ export default function App() {
                   href={channel.href}
                   target={channel.isExternal ? '_blank' : undefined}
                   rel={channel.isExternal ? 'noopener noreferrer' : undefined}
-                  className="p-6 rounded-xl border border-zinc-800/80 bg-zinc-950/60 hover:bg-zinc-900 hover:border-zinc-600 transition-all duration-300 group flex flex-col justify-between h-36"
+                  className="p-5 md:p-6 rounded-xl border border-zinc-800/80 bg-zinc-950/60 hover:bg-zinc-900 hover:border-zinc-600 transition-all duration-300 group flex flex-col justify-between h-32 md:h-36"
                 >
                   <div className="flex justify-between items-center text-zinc-400 group-hover:text-white transition-colors">
                     <Icon size={20} />
                     <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+                    <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-widest text-zinc-400">
                       {channel.name}
                     </span>
-                    <p className="text-sm font-semibold text-white group-hover:text-zinc-200 transition-colors mt-0.5 truncate">
+                    <p className="text-xs sm:text-sm font-semibold text-white group-hover:text-zinc-200 transition-colors mt-0.5 truncate">
                       {channel.handle}
                     </p>
                   </div>
@@ -973,12 +1058,12 @@ export default function App() {
           </div>
 
           {/* Bottom Bar: Copyright & Back to Top */}
-          <div className="pt-12 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono text-zinc-400">
+          <div className="pt-8 md:pt-12 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 md:gap-6 text-xs font-mono text-zinc-400 text-center sm:text-left">
             <div>
               &copy; {new Date().getFullYear()} DARSHAN DK. ALL RIGHTS RESERVED.
             </div>
 
-            <div className="flex items-center gap-6">
+            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
               <span>LOC: 37.7749&deg; N, 122.4194&deg; W</span>
               <button
                 onClick={scrollToTop}
