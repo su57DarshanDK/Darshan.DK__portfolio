@@ -40,3 +40,81 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Cinematic 3D & Ambient Motion Keyframes */
+@keyframes hero-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+    opacity: 0.7;
+  }
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate3d(8px, -22px, 0);
+    opacity: 0.55;
+  }
+}
+
+@keyframes arch-glow {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.animate-hero-float {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 14s ease-in-out infinite;
+}
+
+.animate-particle-float {
+  animation: particle-float var(--p-dur, 10s) ease-in-out infinite;
+  animation-delay: var(--p-delay, 0s);
+}
+
+.animate-arch-glow {
+  animation: arch-glow 5s ease-in-out infinite;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-float,
+  .animate-ambient-drift,
+  .animate-particle-float,
+  .animate-arch-glow,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
